@@ -1,6 +1,9 @@
 const cells = document.querySelectorAll(".cell")
 const button = document.querySelector(".btn")
 const statustext = document.querySelector(".status")
+const moveplayer = document.querySelector(".move")
+const playersscore = document.querySelector(".playersscore")
+let players = {X: 0, O: 0}
 
 const winningconditions = [
     [0, 1, 2],
@@ -20,6 +23,8 @@ let options = ["","","","","","","","",""]
 initializegame()
 function initializegame(){
     restartgame()
+    moveplayer.textContent = `current move is on:${currentplayer}`
+    playersscore.textContent = `players X wins: ${players.X} ||| players O wins: ${players.O}`
     cells.forEach(cell => {
         cell.addEventListener("click", cellclicked)
     })
@@ -57,10 +62,19 @@ function checkwinner(){
         const c = options[condition[2]];
         if (a === b && b === c && a !== ""){
             statustext.textContent = `${currentplayer === "X" ? "O" : "X"} is winner`
+
+            if (currentplayer === "X"){
+                players.O += 1
+            }else if (currentplayer === "O"){
+                players.X += 1
+            }
+            restartgame()
         }
+        
 
     }
-
+    moveplayer.textContent = `current move is on:${currentplayer}`
+    playersscore.textContent = `players X wins: ${players.X} ||| players O wins: ${players.O}`
 }
 
 button.addEventListener("click", () =>{
